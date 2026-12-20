@@ -202,7 +202,7 @@ class ArisState(context: Context) {
     }
 
     fun retryAgentMessage(agentId: Long) {
-        val trimmed = failedAgentPrompts[agentId]
+        val trimmed = failedAgentPrompts[agentId] ?: return
         if (trimmed.isBlank() || _busy.value) return
         scope.launch {
             val agent = db.agentDao().getById(agentId) ?: return@launch

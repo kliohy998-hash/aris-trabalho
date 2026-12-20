@@ -90,6 +90,7 @@ fun ArisApp(state: ArisState) {
                             NavigationBarItem(
                                 selected = tab == index,
                                 onClick = { tab = index },
+                                icon = { Text(label.take(1), fontWeight = FontWeight.Bold) },
                                 label = { Text(label) }
                             )
                         }
