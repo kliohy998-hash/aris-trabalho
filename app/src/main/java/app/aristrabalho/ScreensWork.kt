@@ -572,6 +572,7 @@ fun SearchScreen(
                     item { Text("Agentes", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
                     items(foundAgents, key = { "a${it.id}" }) { agent ->
                         Card(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(12.dp)) {
                                 Text(agent.name, fontWeight = FontWeight.Bold)
                                 Text(agent.specialty.ifBlank { "Sem especialidade" })
                                 TextButton(onClick = { onOpenAgent(agent.id) }) { Text("Abrir conversa") }

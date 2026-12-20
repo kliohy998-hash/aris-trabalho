@@ -353,7 +353,8 @@ class ArisState(context: Context) {
                     MessageEntity(
                         agentId = agent.id, groupId = 0, senderName = agent.name, role = "assistant",
                         content = "Resultado da tarefa \"${task.title}\":\n\n$answer"
-				)
+                    )
+                )
                 showNotice("Tarefa executada e concluída.")
             } catch (e: ProviderException) {
                 val err = e.message ?: "Erro ao falar com o provedor."
